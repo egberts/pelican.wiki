@@ -9,7 +9,10 @@ To better save all your coding efforts (and mishaps), create a Git repository.  
 ```bash
 cd ~
 cd work
-gh repo clone <your-github-username>/<your-plugin-name>
+# Substitute 'my_plugin' with the actual plugin name
+gh repo clone <your-github-username>/my_plugin
+cd my_plugin
+mkdir pelican pelican/plugins pelican/plugins/my_plugin
 ```
 There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
 
@@ -32,23 +35,22 @@ Obtain the pelican plugins by executing:
 ```bash
 cd ~
 cd work
-# Go to Github webpage and fork the `getpelican/pelican-plugins` then perform
-gh repo clone <your-github-username>/pelican-plugins
+git clone https://github.com/getpelican/pelican-plugins
 ```
 
-A `pelican-plugins` repository has been cloned into your newly created `pelican-plugins` directory.
+A `pelican-plugins` repository has been cloned into your newly created `pelican-plugins` directory.  We will almost never make any changes to it.  However, some of us plugin developers are dependent on other plugins, hence ... this repo.
 
 ### Our Very Own Website
 Now for that "website", your static site-generated (SSG) website, we have a choice of where to put this website content:
 
-* A separate directory (away from `pelican` and `pelican-plugins`) (very common)
+* A separate directory (away from `pelican` and `pelican-plugins`) (a very common choice)
 * Hijack (reuse) the `pelican` repository
 
 Ideally, your actual SSG website would be in a directory of its own.  
 
-But this in here is rapid prototyping, we will do very little in the way of doing the HTML webmastering nor CSS page-layout work.  So, we make the content directory right there inside your own `pelican` repo (and throw it away upon completion, or worse, move it to your future plugin repo).
+But this in here is rapid prototyping, we will do very little in the way of doing the HTML webmastering nor CSS page-layout work.  Instead, we make the content directory right there inside your very own `pelican` repo (and throw it away upon completion, or worse, move it to your future plugin repo).
 
-Create a website having no font, no image, no template, no support, no extra; a nice simple web site that our brand new plugin can focus on.
+Create a website having no font, no image, no template, no support, no extra; a nice simple web site that our brand new plugin can focus entire on and process your content files.
 
 ```bash
 cd ~/work/pelican
@@ -65,7 +67,7 @@ DEBUG = True
 PATH = 'content'   # our newly created location for our articles/pages to reside in/under
 OUTPUT_PATH = 'output'
 ARTICLES_PATH = ['articles']
-PLUGIN_PATHS = [ '~/work/pelican/plugins', '~/work/pelican-plugins' ]
+PLUGIN_PATHS = [ '~/work/pelican/plugins', '~/work/pelican-plugins', '~/work/my_plugin/pelican/plugins' ]
 PLUGINS = [
         'my_plugin'
         ]
@@ -95,3 +97,9 @@ Our tight, iterative, develop, run, redevelop, redevelop
 $ make
 $ make serve
 ```
+
+## Dual-Console Development
+
+In a dual-console development, one terminal is always doing `make serve` and is minimized.
+
+Other console is for your rapid prototype; your edit/make-html/edit/make-html, you then view your handiwork using a web browser using a Refresh button, Ctrl-F5 (Firefox) for cache-busting refresh of your targeted page view.
