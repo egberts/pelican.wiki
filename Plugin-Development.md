@@ -65,6 +65,10 @@ DEBUG = True
 PATH = 'content'   # our newly created location for our articles/pages to reside in/under
 OUTPUT_PATH = 'output'
 ARTICLES_PATH = ['articles']
+PLUGIN_PATHS = [ '~/work/pelican/plugins', '~/work/pelican-plugins' ]
+PLUGINS = [
+        'my_plugin'
+        ]
 AUTHOR = 'John'
 SITENAME = 'My 1st Site'
 # for 
