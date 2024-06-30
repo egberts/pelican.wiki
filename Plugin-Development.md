@@ -82,6 +82,8 @@ if __name__ == "__main__":
     sys.exit(main())
 
 ```
+
+### Pelican Configuration Settings File
 Lastly before running `pelican`, seed your `pelicanconf.py` with:
 
 ```ini
@@ -100,7 +102,7 @@ PORT = 8000
 BIND = '127.0.0.1'
 ```
 
-### A Make To Rule Them All 
+## A Make To Rule Them All 
 
 Copy the `Makefile` from `pelican/docs` up to `pelican`
 
