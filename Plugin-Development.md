@@ -122,15 +122,17 @@ $ make
 $ make serve
 ```
 
-## Console Development
+## Development Setups
 
-### Dual-Console Development
+### Console Development
+
+#### Dual-Console Development
 
 In a dual-console development, one terminal is always doing `make serve` and is minimized.
 
 Other console is for your rapid prototype; your edit/make-html/edit/make-html, you then view your handiwork using a web browser using a Refresh button, Ctrl-F5 (Firefox) for cache-busting refresh of your targeted page view.
 
-## Triple-Console Development
+#### Triple-Console Development
 
 In the three-console development, the consoles are used for:
 
@@ -148,3 +150,6 @@ done
 ```
 
 TIP: Your Firefox web browser could be automatically set to refresh the same page in the same tab using this ['Auto-Refresh' Add-On](https://addons.mozilla.org/en-US/firefox/addon/auto-reload/).
+
+### PyCharm (JetBrains)
+
