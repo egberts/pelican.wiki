@@ -122,3 +122,5 @@ while inotifywait -mre create,delete,modify /home;do
     ./penguin -v -v -v -v -d 
 done
 ```
+
+TIP: Your Firefox web browser could be automatically set to refresh the same page in the same tab using this ['Auto-Refresh' Add-On](https://addons.mozilla.org/en-US/firefox/addon/auto-reload/).
