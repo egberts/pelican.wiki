@@ -120,6 +120,10 @@ Set the RELATIVE variable to 1 to enable relative urls
 
 Our tight, iterative, develop, run, redevelop, redevelop
 ```console
-$ make
+$ cd ~/work/pelican/pelican
+$ vi content/articles/my_table.md
+# # edit and save the file
+$ make html
 $ make serve
+# and go back up to the top again, for your classical development cycle
 ```
