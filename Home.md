@@ -1,1 +1,3 @@
-Welcome to the pelican wiki!
+Welcome to the Egbert's version of pelican wiki!
+
+* [/pelican/wiki/Plugin-Development](/pelican/wiki/Plugin-Development)
