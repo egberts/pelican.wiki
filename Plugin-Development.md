@@ -23,6 +23,7 @@ __license__ = 'GPLv2'
 __copyright__ = 'Copyright 2024'
 
 from .my_plugin import register  # NOQA
+```
 
 ## Second Plugin Source
 
