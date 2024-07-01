@@ -17,15 +17,9 @@ if __name__ == "__main__":
 ```
 
 
-### A Nice Configuration File
+## A Nice Pelican Configuration Settings File
 
-Go to the `pelican` directory:
-```bash
-cd ~/work/pelican
-```
-
-
-### Pelican Configuration Settings File
+Nearly all of Pelican's settings go into `pelicanconf.py` settings file.
 
 Lastly before running `pelican`, ensure that you are in the right `pelican/pelican` subdirectory:
 ```bash
@@ -33,7 +27,9 @@ cd ~/work
 cd pelican/pelican
 ```
 
-Then create your Pelican configuration `pelicanconf.py` file:
+NOTE: We are putting our configuration settings file along with the website content files inside the `pelican` repository as a quick setup method (because they are not a deliverable set of files).
+
+Create your Pelican configuration `pelicanconf.py` file:
 
 ```bash
 vi pelicanconf.py
