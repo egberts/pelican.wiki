@@ -22,15 +22,15 @@ __status__ = "Stable"
 __license__ = 'GPLv2'
 __copyright__ = 'Copyright 2024'
 
-from .tableize import register  # NOQA
+from .my_plugin import register  # NOQA
 
-### Second Plugin Source
+## Second Plugin Source
 
 Create a primary plugin Python source file in the same `~/work/my_plugin/pelican/plugins/my_plugin` directory:
 ```bash
 vi my_plugin.py
 ```
-And fill it with the following template:
+And fill it with the following code template:
 ```python
 from copy import copy
 import pprint
