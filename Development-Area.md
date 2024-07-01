@@ -31,8 +31,11 @@ A newly created `pelican` directory containing the `pelican` repository appears.
 
 TIP: we have an optional 1-liner change in Pelican
 to greatly assist in prototyping/debugging new plugins,
-and that is `LOG_FORMAT='%(name): %(message)s'` in
-`pelican/log.py`.
+and that is in `pelican/log.py`
+
+```Python
+LOG_FORMAT='%(name): %(message)s'
+```
 
 ### Plugins Repository
 
