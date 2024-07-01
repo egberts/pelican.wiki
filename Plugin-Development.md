@@ -163,3 +163,27 @@ TIP: Your Firefox web browser could be automatically set to refresh the same pag
 
 #### Emacs (UNIX)
 
+## First Plugin Source
+
+Create the `__init__.py` file 
+
+```bash
+$ cd ~/work/my_plugin/pelican/plugins/my_plugin
+$ vi __init__.py
+```
+and fill it with:
+```python
+# coding: utf-8
+""" Tableize adapt to a Pelican's plugin """
+__title__ = 'my_plugin'
+__version__ = '0.0.0'
+__author__ = 'John Doe'
+__email__ = "john.doe1@example.test"
+__credits__ = ["John Doe, Jane Doe, Don Doe"]
+__maintainer__ = "Jill Doe"
+__status__ = "Stable"
+__license__ = 'GPLv2'
+__copyright__ = 'Copyright 2024'
+
+from .tableize import register  # NOQA
+```
