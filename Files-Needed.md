@@ -58,7 +58,8 @@ PORT = 8000
 BIND = '127.0.0.1'
 ```
 
-### First Web Article
+## First Web Article
+
 Create the first article in which your plugin needs to work upon in the `pelican/content/articles` subdirectory:
 ```bash
 cd ~/work/pelican/content/articles
