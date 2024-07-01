@@ -60,9 +60,13 @@ To better save all your coding efforts (and mishaps), create a Git repository.  
 cd ~
 cd work
 # Substitute 'my_plugin' with the actual plugin name
-gh repo clone <your-github-username>/my_plugin
+gh repo create <your-github-username>/my_plugin
 cd my_plugin
+# populate directories
 mkdir pelican pelican/plugins pelican/plugins/my_plugin
+git add .
+# make your first commit called 'skeleton layout'
+git commit
 ```
 There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
 
