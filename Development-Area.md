@@ -5,7 +5,7 @@ Due to directory dependencies, the ordering of installing repositories are:
 1. Pelican
 2. Pelican plugins (optional)
 3. Your plugins
-4. Content of your website (Articles/Page/Static/Content classes)
+4. Content of your website
 
 ## Pelican Repository
 Pelican repository is not getting any changes, if at all.  
