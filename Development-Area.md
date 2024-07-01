@@ -1,31 +1,70 @@
-
 ## Development Area
-### Pelican Repository
-We are not making much changes, if at all, toward Pelican itself.  Just clone the repository.
 
-<span class="pl-k">NOTE: we have an optional 1-liner change in Pelican
-to greatly assist in prototyping/debugging plugins.</span>
+For troubleshooting/expanding/creating your new/existing plugin, there are four repositories involved with a SSG website:
+
+* Content (Your Articles/Pages/Static)
+* Your plugin
+* Pelican
+
+and optionally, this repository:
+
+* Pelican Plugins
+
+Due to directory dependencies, the ordering of installing repositories are:
+
+1. Pelican
+2. Pelican plugins
+3. Your plugins
+4. Content
+
+### Pelican Repository
+Pelican repository is not getting any changes, if at all.  
+
+Just clone the repository using `git`:
 
 ```bash
 cd ~
 cd work
-git clone https://github.com/getpelican/pelican
+git clone https://github.com/getpelican/pelican.git
 ```
-A `pelican` repository has been installed into a newly created `pelican` directory.
+A newly created `pelican` directory containing the `pelican` repository appears.
 
+TIP: we have an optional 1-liner change in Pelican
+to greatly assist in prototyping/debugging new plugins,
+and that is `LOG_FORMAT='%(name): %(message)s'` in
+`pelican/log.py`.
 
 ### Plugins Repository
 
-Separately, Pelican has a single repository for all its plugins; many plugins are essentially a simple link to OTHERS' repository.
+If your Content-class documents does not require some extra plugins, this section can be skipped.
+
+Separately, Pelican has a single repository for all its plugins; keep in mind that many plugins are essentially a simple link to OTHERS' people's plugin repository.
 
 Obtain the pelican plugins by executing:
 ```bash
 cd ~
 cd work
-git clone https://github.com/getpelican/pelican-plugins
+git clone --recurse-submodules https://github.com/getpelican/pelican-plugins.git
 ```
 
-A `pelican-plugins` repository has been cloned into your newly created `pelican-plugins` directory.  We will almost never make any changes to it.  However, some of us plugin developers are dependent on other plugins, hence ... this repo.
+A `pelican-plugins` repository has been cloned into your newly created `pelican-plugins` directory.  We will almost never make any changes to it.  However, some of us plugin developers are dependent on other plugins, hence ... this repo shall remain largely in READ-ONLY mode (same as Pelican repo).
+
+## Your Plugin Repository
+
+New plugin for Pelican benefits from having its own repository (and then git-link from the [`pelican-plugins`](https://github.com/getpelican/pelican-plugins) page.
+
+To better save all your coding efforts (and mishaps), create a Git repository.  You could do `git init` inside your own `myplugin` directory.  Or you could do it like I do, leverage Github 'create repository' and clone it into your development area on your platform.
+
+```bash
+cd ~
+cd work
+# Substitute 'my_plugin' with the actual plugin name
+gh repo clone <your-github-username>/my_plugin
+cd my_plugin
+mkdir pelican pelican/plugins pelican/plugins/my_plugin
+```
+There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
+
 
 ### Our Very Own Website
 Now for that "website", your static site-generated (SSG) website, we have a choice of where to put this website content:
@@ -46,16 +85,3 @@ mkdir content content/articles content/pages output plugins/myplugin
 ```
 
 
-## Your Plugin Repository
-
-To better save all your coding efforts (and mishaps), create a Git repository.  You could do `git init` inside your own `myplugin` directory.  Or you could do it like I do, leverage Github 'create repository' and clone it into your development area on your platform.
-
-```bash
-cd ~
-cd work
-# Substitute 'my_plugin' with the actual plugin name
-gh repo clone <your-github-username>/my_plugin
-cd my_plugin
-mkdir pelican pelican/plugins pelican/plugins/my_plugin
-```
-There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
