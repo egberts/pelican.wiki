@@ -1,17 +1,9 @@
 For troubleshooting/expanding/creating your new/existing plugin, there are four repositories involved with a SSG website:
 
-* Content (Your Articles/Pages/Static)
-* Your plugin
-* Pelican
-
-and optionally, this repository:
-
-* Pelican Plugins
-
 Due to directory dependencies, the ordering of installing repositories are:
 
 1. Pelican
-2. Pelican plugins
+2. Pelican plugins (optional)
 3. Your plugins
 4. Content
 
