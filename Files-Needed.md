@@ -15,3 +15,100 @@ if __name__ == "__main__":
     sys.exit(main())
 
 ```
+
+
+### A Nice Configuration File
+
+Go to the `pelican` directory:
+```bash
+cd ~/work/pelican
+```
+
+
+### Pelican Configuration Settings File
+
+Lastly before running `pelican`, ensure that you are in the right `pelican/pelican` subdirectory:
+```bash
+cd ~/work
+cd pelican/pelican
+```
+
+Then create your Pelican configuration `pelicanconf.py` file:
+
+```bash
+vi pelicanconf.py
+```
+Then fill the Pelican configuration file with the following content:
+
+```ini
+DEBUG = True
+PATH = 'content'   # our newly created location for our articles/pages to reside in/under
+OUTPUT_PATH = 'output'
+ARTICLES_PATH = ['articles']
+PLUGIN_PATHS = [ '~/work/pelican/plugins', '~/work/pelican-plugins', '~/work/my_plugin/pelican/plugins' ]
+PLUGINS = [
+        'my_plugin'
+        ]
+AUTHOR = 'John'
+SITENAME = 'My 1st Site'
+# for 
+PORT = 8000
+BIND = '127.0.0.1'
+```
+
+### First Web Article
+Create the first article in which your plugin needs to work upon in the `pelican/content/articles` subdirectory:
+```bash
+cd ~/work/pelican/content/articles
+vi my_first_article.md
+```
+And pour your Markdown stuff into this file:
+```markdown
+Title: Machine Learning Checklist
+Date: 2018-02-21T11:49
+Modified: 2022-07-24T09:53
+Status: published
+Tags: ml, checklist
+Category: research
+summary: A checklist for Machine Learning.
+
+System architecture
+===================
+
+Assuming a system architecture that extracts features from raw
+input data, it can be fed into a training system that produces a model,
+which is then read into a serving system to make inferences and affect
+the user-facing behavior of the system. 
+
+Assuming typical software
+engineering practice such as a source repository, continuous automated
+test framework, and an ability can then be experimentally conducted to comparing
+different system versions.
+
+[jtable th=1 ai=0 separator="|"]
+header, header1, header2
+row1, row1-value1, row1-value2
+row2, row2-value1, row2-value2
+row3, row3-value1, row3-value2
+[/jtable]
+
+```
+## A Make To Rule Them All 
+
+Copy the `Makefile` from `pelican/docs` up to `pelican`
+
+```bash
+cd ~/work/pelican
+cp docs/Makefile Makefile
+```
+
+The `make` utility now can tell you what you can do with this `Makefile`:
+```console
+$ make help
+```
+
+Our tight, iterative, develop, run, redevelop, redevelop
+```console
+$ make
+$ make serve
+```
