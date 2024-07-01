@@ -45,10 +45,17 @@ cd ~/work/pelican
 mkdir content content/articles content/pages output plugins/myplugin
 ```
 
-### A Nice Configuration File
 
-Go to the `pelican` directory:
+## Your Plugin Repository
+
+To better save all your coding efforts (and mishaps), create a Git repository.  You could do `git init` inside your own `myplugin` directory.  Or you could do it like I do, leverage Github 'create repository' and clone it into your development area on your platform.
+
 ```bash
-cd ~/work/pelican
+cd ~
+cd work
+# Substitute 'my_plugin' with the actual plugin name
+gh repo clone <your-github-username>/my_plugin
+cd my_plugin
+mkdir pelican pelican/plugins pelican/plugins/my_plugin
 ```
-
+There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
