@@ -20,7 +20,7 @@ Due to directory dependencies, the ordering of installing repositories are:
 ### Pelican Repository
 Pelican repository is not getting any changes, if at all.  
 
-Just clone the repository using `git`:
+Just clone the repository using `git` (no need to use `gh repo clone`):
 
 ```bash
 cd ~
@@ -40,7 +40,7 @@ If your Content-class documents does not require some extra plugins, this sectio
 
 Separately, Pelican has a single repository for all its plugins; keep in mind that many plugins are essentially a simple link to OTHERS' people's plugin repository.
 
-Obtain the pelican plugins by executing:
+Obtain the pelican plugins by executing `git` (no need for `gh repo clone ...`):
 ```bash
 cd ~
 cd work
