@@ -1,4 +1,4 @@
 Welcome to the Egbert's version of pelican wiki!
 
-* [Plugin Development](/egberts/pelican/wiki/Plugin-Development)
+* [Plugin Development](Plugin Development)
 * [Development Repositories](Development-Repositories)
