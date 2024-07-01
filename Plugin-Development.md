@@ -19,6 +19,10 @@ There.  Now all your works can be saved (or perhaps mostly backtracked into a sa
 ## Development Area
 ### Pelican Repository
 We are not making much changes, if at all, toward Pelican itself.  Just clone the repository.
+
+<span class="pl-k">NOTE: we have an optional 1-liner change in Pelican
+to greatly assist in prototyping/debugging plugins.</span>
+
 ```bash
 cd ~
 cd work
