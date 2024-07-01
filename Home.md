@@ -5,4 +5,4 @@ Let's get the non-production environment setup out of the way so that plugin dev
 1. [Development Area](Development-Area)
 2. [Files Needed](Files-Needed)
 3. [Plugin Development](Plugin-Development)
-4. [Setup a Development Environment (IDE)](Setup Development Environment)
+4. [Setup a Development Environment (IDE)](Setup-Development-Environment)
