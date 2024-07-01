@@ -67,11 +67,13 @@ mkdir pelican pelican/plugins pelican/plugins/my_plugin
 git add .
 # make your first commit called 'skeleton layout'
 git commit
+git push
 ```
-There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
+There.  All your works can now be saved (or perhaps mostly backtracked into a sane state, as I do).
 
 
 ## Our Very Own Website
+
 Now for that "website", your static site-generated (SSG) website, we have a choice of where to put this website content:
 
 * A separate directory (away from `pelican` and `pelican-plugins`) (a very common choice)
@@ -79,14 +81,33 @@ Now for that "website", your static site-generated (SSG) website, we have a choi
 
 Ideally, your actual SSG website would be in a directory of its own.  
 
-But this in here is rapid prototyping, we will do very little in the way of doing the HTML webmastering nor CSS page-layout work.  Instead, we make the content directory right there inside your very own `pelican` repo (and throw it away upon completion, or worse, move it to your future plugin repo).
+But this in here is rapid prototyping, we will do very little in the way of doing the HTML webmastering nor CSS page-layout work.  Instead, we make the content directory right there inside your very own `pelican` repo (and throw it away upon completion, or worse, move it to your future plugin repo).  After all, we are making or troubleshooting a plugin.
 
-Create a website having no font, no image, no template, no support, no extra; a nice simple web site that our brand new plugin can focus entire on and process your content files.
+Create a Markdown content file having no font, no image, no template, no support, no extra; a nice simple web site that our brand new plugin can focus entire on and process your content files.
 
 ```bash
 cd ~/work/pelican
 # `git pelican` already created the pelican/plugins
+#
+# create skeleton directories for Pelican contents.
 mkdir content content/articles content/pages output plugins/myplugin
+```
+
+Your directories should look like below in the near future:
+
+```
+.
+├── CONTRIBUTING.md
+├── pdm.lock
+├── pelican
+│   └── plugins
+│       └── tableize
+│           ├── __init__.py
+│           ├── tableize.py
+│           └── test_tableize.py
+├── pyproject.toml
+├── README.md
+├── requirements.tx
 ```
 
 
