@@ -1,5 +1,3 @@
-## Development Area
-
 For troubleshooting/expanding/creating your new/existing plugin, there are four repositories involved with a SSG website:
 
 * Content (Your Articles/Pages/Static)
@@ -17,7 +15,7 @@ Due to directory dependencies, the ordering of installing repositories are:
 3. Your plugins
 4. Content
 
-### Pelican Repository
+## Pelican Repository
 Pelican repository is not getting any changes, if at all.  
 
 Just clone the repository using `git` (no need to use `gh repo clone`):
@@ -37,7 +35,7 @@ and that is in `pelican/log.py`
 LOG_FORMAT='%(name): %(message)s'
 ```
 
-### Plugins Repository
+## Plugins Repository
 
 If your Content-class documents does not require some extra plugins, this section can be skipped.
 
@@ -69,7 +67,7 @@ mkdir pelican pelican/plugins pelican/plugins/my_plugin
 There.  Now all your works can be saved (or perhaps mostly backtracked into a sane state, as I do).
 
 
-### Our Very Own Website
+## Our Very Own Website
 Now for that "website", your static site-generated (SSG) website, we have a choice of where to put this website content:
 
 * A separate directory (away from `pelican` and `pelican-plugins`) (a very common choice)
