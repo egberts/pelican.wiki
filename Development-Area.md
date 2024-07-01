@@ -71,6 +71,23 @@ git push
 ```
 There.  All your works can now be saved (or perhaps mostly backtracked into a sane state, as I do).
 
+Your directories should look like below in the near future:
+
+```
+my_plugin
+├── CONTRIBUTING.md
+├── .gitignore
+├── pelican
+│   └── plugins
+│       └── tableize
+│           ├── __init__.py
+│           ├── tableize.py
+│           └── test_tableize.py
+├── pyproject.toml
+├── README.md
+├── requirements.txt
+```
+
 
 ## Our Very Own Website
 
