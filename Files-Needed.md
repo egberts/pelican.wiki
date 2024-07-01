@@ -1,5 +1,11 @@
 ## Populate your `pelican` executable file:
 
+There are several support (but missing) files needed for rapid prototyping of Pelican plugins:
+
+1.  The `pelican` executable, to be located in your `pelican` repository
+2. Configuration settings file
+3. Makefile
+
 Since the rollout of `invoke` by some Python developer, many development environments were impeded and hindered because `pelican` executable is now gone.  We need to put that back in for rapid-prototyping:
 
 Add an executable file in the `pelican/pelican` directory (ya, the executable will be `pelican/pelican/pelican`).
@@ -91,12 +97,83 @@ row3, row3-value1, row3-value2
 ```
 ## A Make To Rule Them All 
 
-Copy the `Makefile` from `pelican/docs` up to `pelican`
+While modern Python developers are trying out the heavy `invoke` baggage, the simpler `Makefile` remains all that we need.
+
+Go to the `~/work/pelican/pelican` directory and edit the `Makefile` file:
 
 ```bash
-cd ~/work/pelican
-cp docs/Makefile Makefile
+cd ~/work/pelican/pelican
+vi Makefile
+
 ```
+Pour the following content into the `Makefile`, save and exit the editor:
+```make
+PY?=python3
+PELICAN?=pelican
+PELICANOPTS=
+
+BASEDIR=$(CURDIR)
+INPUTDIR=$(BASEDIR)/content
+OUTPUTDIR=$(BASEDIR)/output
+CONFFILE=$(BASEDIR)/pelicanconf.py
+PUBLISHCONF=$(BASEDIR)/publishconf.py
+
+DEBUG ?= 0
+ifeq ($(DEBUG), 1)
+        PELICANOPTS += -D
+endif
+
+RELATIVE ?= 0
+ifeq ($(RELATIVE), 1)
+        PELICANOPTS += --relative-urls
+endif
+
+help:
+        @echo 'Makefile for a pelican Web site                                           '
+        @echo '                                                                          '
+        @echo 'Usage:                                                                    '
+        @echo '   make html                           (re)generate the web site          '
+        @echo '   make clean                          remove the generated files         '
+        @echo '   make validate                       validate the generated files       '
+        @echo '   make regenerate                     regenerate files upon modification '
+        @echo '   make serve [PORT=8000]              serve site at http://localhost:8000'
+        @echo '   make devserver [PORT=8000]          serve and regenerate together      '
+        @echo '                                                                          '
+        @echo 'Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   '
+        @echo 'Set the RELATIVE variable to 1 to enable relative urls                    '
+        @echo '                                                                          '
+
+html:
+        $(PELICAN) $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
+
+clean:
+        [ ! -d $(OUTPUTDIR) ] || rm -rf $(OUTPUTDIR)
+
+regenerate:
+        $(PELICAN) -r $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
+
+serve:
+ifdef PORT
+        $(PELICAN) -l $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS) -p $(PORT)
+else
+        $(PELICAN) -l $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
+endif
+
+devserver:
+ifdef PORT
+        $(PELICAN) -lr $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS) -p $(PORT)
+else
+        $(PELICAN) -lr $(INPUTDIR) -o $(OUTPUTDIR) -s $(CONFFILE) $(PELICANOPTS)
+endif
+
+validate: publish
+        html5validator --root $(OUTPUTDIR)
+
+
+.PHONY: html help clean regenerate serve devserver validate publish
+
+```
+
 
 The `make` utility now can tell you what you can do with this `Makefile`:
 ```console
