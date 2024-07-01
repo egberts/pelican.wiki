@@ -101,6 +101,21 @@ cp docs/Makefile Makefile
 The `make` utility now can tell you what you can do with this `Makefile`:
 ```console
 $ make help
+Makefile for a pelican Web site                                           
+                                                                          
+Usage:                                                                    
+   make html                           (re)generate the web site          
+   make clean                          remove the generated files         
+   make regenerate                     regenerate files upon modification 
+   make publish                        generate using production settings 
+   make serve [PORT=8000]              serve site at http://localhost:8000
+   make serve-global [SERVER=0.0.0.0]  serve (as root) to :80    
+   make devserver [PORT=8000]          serve and regenerate together      
+   make ssh_upload                     upload the web site via SSH        
+   make rsync_upload                   upload the web site via rsync+ssh  
+                                                                          
+Set the DEBUG variable to 1 to enable debugging, e.g. make DEBUG=1 html   
+Set the RELATIVE variable to 1 to enable relative urls  
 ```
 
 Our tight, iterative, develop, run, redevelop, redevelop
