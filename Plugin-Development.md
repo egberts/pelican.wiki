@@ -88,7 +88,19 @@ if __name__ == "__main__":
 ```
 
 ### Pelican Configuration Settings File
-Lastly before running `pelican`, seed your `pelicanconf.py` with:
+
+Lastly before running `pelican`, ensure that you are in the right `pelican/pelican` subdirectory:
+```bash
+cd ~/work
+cd pelican/pelican
+```
+
+Then create your Pelican configuration `pelicanconf.py` file:
+
+```bash
+vi pelicanconf.py
+```
+Then fill the Pelican configuration file with the following content:
 
 ```ini
 DEBUG = True
