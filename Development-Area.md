@@ -8,7 +8,7 @@ Due to directory dependencies, the ordering of installing repositories are:
 4. Content of your website
 
 ## Pelican Repository
-Pelican repository is not getting any changes, if at all.  
+Pelican repository is not getting any changes, if at all, assuming that  you are not inserting yet another signal handler out of some 30-odd currently provided signals as this is plugin development (not Pelican rework) here.
 
 Just clone the repository using `git` (no need to use `gh repo clone`):
 
