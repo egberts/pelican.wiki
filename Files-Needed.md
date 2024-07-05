@@ -1,10 +1,10 @@
-## Populate your `pelican` executable file:
-
 There are several support (but missing) files needed for rapid prototyping of Pelican plugins:
 
 1.  The `pelican` executable, to be located in your `pelican` repository
 2. Configuration settings file
 3. Makefile
+
+## Populate your `pelican` executable file:
 
 Since the rollout of `invoke` by some Python developer, many development environments were impeded and hindered because `pelican` executable is now gone.  We need to put that back in for rapid-prototyping:
 
